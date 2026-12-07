@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gautam X-ray Clinic — Digital X-Ray & Diagnostic Imaging | Boring Road, Patna</title>
+  <meta name="description" content="Gautam X-ray Clinic digital radiography and diagnostic imaging website preview. Visit the clinic at Boring Road, Anandpuri, Patna." />
+
+  <!-- Google Fonts: Instrument Serif + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            ink: '#0F1E2E',
+            slateSurface: '#F6F8F9',
+            hairline: '#DCE3E8',
+            tealMed: '#0B6E75',
+            tealDark: '#085358',
+            amberUrgent: '#C86D1F',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Crisp clinical styling & print-ready report preview */
+    body {
+      background-color: #FFFFFF;
+      color: #0F1E2E;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .hairline-grid {
+      border-top: 1px solid #DCE3E8;
+      border-left: 1px solid #DCE3E8;
+    }
+    .hairline-cell {
+      border-right: 1px solid #DCE3E8;
+      border-bottom: 1px solid #DCE3E8;
+    }
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-report-sheet, #printable-report-sheet * {
+        visibility: visible;
+      }
+      #printable-report-sheet {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none !important;
+      }
+    }
+
+    /* EDITORIAL CLINICAL SYSTEM — Swiss grid, hard edges, no floating cards */
+    :root{--canvas:#0C0D10;--paper:#F6F7F9;--line-dark:rgba(255,255,255,.12);--line-light:#E2E5EC;--lime:#C8F902;--cobalt:#0066FF;--type:#111318}
+    html{scroll-behavior:smooth}
+    body{background:var(--paper);color:var(--type);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+    h1,h2,h3,.font-serif{font-family:'Space Grotesk',sans-serif!important;letter-spacing:-.04em!important;font-weight:650!important}
+    .font-mono{font-family:'JetBrains Mono',monospace!important;letter-spacing:.055em}
+    a,button,select,input{border-radius:0!important}
+    .rounded,.rounded-md,.rounded-lg,.rounded-xl,.rounded-2xl{border-radius:0!important}
+    .shadow,.shadow-sm,.shadow-md,.shadow-lg{box-shadow:none!important}
+    header{background:#0C0D10!important;color:white;border-color:var(--line-dark)!important}
+    header a,header nav{color:white!important}
+    header nav a:hover{color:var(--lime)!important}
+    header .bg-slateSurface{background:transparent!important;border-color:var(--line-dark)!important}
+    header .border-hairline{border-color:var(--line-dark)!important}
+    header .text-ink,header .text-slate-500{color:#fff!important}
+    header .text-tealMed{color:var(--lime)!important}
+    header a[href="#booking-card"]{background:var(--lime)!important;color:#0C0D10!important;font-weight:700}
+    header a[href="#booking-card"]:hover{background:#fff!important}
+    header .font-serif{font-size:23px!important}
+    /* Dark editorial hero */
+    header + section{background:var(--canvas)!important;color:#fff!important;border-color:var(--line-dark)!important;position:relative;overflow:hidden}
+    header + section .text-ink{color:#fff!important}
+    header + section .text-slate-600,header + section .text-slate-700{color:#B5BAC4!important}
+    header + section .border-hairline{border-color:var(--line-dark)!important}
+    header + section .bg-slateSurface{background:#14161B!important}
+    header + section h1{font-size:clamp(2.8rem,6.1vw,5.65rem)!important;line-height:.99!important;max-width:900px}
+    header + section .font-mono{color:#C8CDD6}
+    header + section .text-tealMed{color:var(--lime)!important}
+    header + section .bg-ink{background:var(--lime)!important;color:#0C0D10!important}
+    header + section .bg-ink:hover{background:#fff!important}
+    header + section button.border-ink{border-color:#fff!important;color:#fff!important;background:transparent!important}
+    header + section button.border-ink:hover{background:#fff!important;color:#0C0D10!important}
+    header + section #booking-card{background:var(--paper)!important;color:#111318!important;border:1px solid #fff!important}
+    header + section #booking-card h2,header + section #booking-card .text-ink{color:#111318!important}
+    header + section #booking-card .text-slate-700{color:#505663!important}
+    header + section #booking-card .text-tealMed{color:#0066FF!important}
+    header + section #booking-card .font-mono{color:inherit}
+    header + section #booking-card .bg-tealMed{background:var(--lime)!important;color:#0C0D10!important}
+    header + section #booking-card .bg-tealMed:hover{background:#b5e600!important}
+    header + section #booking-card .border-hairline{border-color:var(--line-light)!important}
+    header + section #booking-card .bg-white{background:#fff!important}
+    /* Trust proof strip: dark, precise and border-led */
+    header + section .grid.grid-cols-1.sm\:grid-cols-3{background:#111318!important;border-color:var(--line-dark)!important}
+    header + section .grid.grid-cols-1.sm\:grid-cols-3>div{border-color:var(--line-dark)!important}
+    header + section .grid.grid-cols-1.sm\:grid-cols-3 .text-ink{color:#fff!important}
+    header + section .grid.grid-cols-1.sm\:grid-cols-3 .text-slate-600{color:#AEB4BF!important}
+    header + section .grid.grid-cols-1.sm\:grid-cols-3 .text-tealMed{color:var(--lime)!important}
+    /* Section rhythm */
+    #services{background:#fff!important;border-color:var(--line-light)!important}
+    #report-portal,#patient-prep{background:var(--paper)!important;border-color:var(--line-light)!important}
+    #services .text-tealMed,#report-portal .text-tealMed,#patient-prep .text-tealMed{color:var(--cobalt)!important}
+    #report-portal .bg-slateSurface,#patient-prep .bg-white{background:#fff!important}
+    #report-portal .border-hairline,#patient-prep .border-hairline,#services .border-hairline{border-color:var(--line-light)!important}
+    #services-grid{display:block!important;border:0!important;background:transparent!important;border-top:1px solid var(--line-light)!important}
+    .procedure-row{border-bottom:1px solid var(--line-light);background:transparent;transition:background .2s}
+    .procedure-row:hover{background:#F0F2F5}
+    .procedure-toggle{width:100%;display:grid;grid-template-columns:70px minmax(0,1fr) auto 24px;gap:18px;align-items:center;text-align:left;padding:22px 8px;cursor:pointer}
+    .procedure-code{font:11px 'JetBrains Mono',monospace;color:#0066FF;letter-spacing:.08em}
+    .procedure-name{font:600 clamp(17px,2vw,23px) 'Space Grotesk',sans-serif;letter-spacing:-.035em;color:#111318}
+    .procedure-meta{font:10px 'JetBrains Mono',monospace;letter-spacing:.06em;color:#69707C;text-transform:uppercase}
+    .procedure-details{display:none;padding:0 50px 22px 96px;max-width:850px;color:#59606B;font-size:13px;line-height:1.7}
+    .procedure-row.is-open .procedure-details{display:block}
+    .procedure-row.is-open .procedure-toggle .procedure-chevron{transform:rotate(45deg)}
+    .procedure-chevron{font-size:23px;transition:transform .2s;color:#0066FF}
+    .filter-btn{border-radius:0!important;letter-spacing:.07em;font-size:10px!important}
+    .filter-btn.active{background:#0C0D10!important;color:var(--lime)!important;border-color:#0C0D10!important}
+    #report-portal .bg-ink,#report-portal button.bg-ink{background:#0C0D10!important;color:#fff!important}
+    #report-portal button.bg-ink:hover{background:var(--cobalt)!important}
+    #report-portal #printable-report-sheet{border:1px solid #C9CED8!important;background:#fff!important}
+    #report-portal .text-amberUrgent{color:#0066FF!important}
+    #patient-prep{background:#fff!important}
+    #location{background:#0C0D10!important;border-top:1px solid var(--line-dark)}
+    #location .text-tealMed{color:var(--lime)!important}
+    /* stepper */
+    .booking-steps{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line-light);margin:18px 0 20px}
+    .booking-step{padding:0 8px 12px 0;font:10px 'JetBrains Mono',monospace;color:#8A909B;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid transparent}
+    .booking-step b{display:block;font-size:15px;margin-bottom:5px;color:#A0A6B1;font-weight:500}
+    .booking-step.active{border-color:#0C0D10;color:#111318}.booking-step.active b{color:#0066FF}
+    .booking-step.done{color:#3D4756;border-color:#C8F902}
+    @media(max-width:640px){.procedure-toggle{grid-template-columns:42px minmax(0,1fr) 20px;gap:10px;padding:18px 2px}.procedure-meta{display:none}.procedure-details{padding:0 20px 18px 54px}.booking-step{font-size:9px}}
+    @media print{body{background:#fff!important}}
+
+  </style>
+</head>
+<body class="antialiased selection:bg-tealMed selection:text-white">
+
+  <!-- CLIENT MEETING PROTOTYPE NOTICE -->
+  <div class="bg-amber-50 border-b border-amber-200 text-amber-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center font-mono text-[10px] sm:text-[11px] uppercase tracking-wider">
+      <span class="inline-flex items-center gap-1.5 font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span> Client Preview</span>
+      <span class="hidden sm:inline text-amber-500">•</span>
+      <span>Demo experience only · No live booking or patient-record connection</span>
+    </div>
+  </div>
+
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-ink text-white border-b border-ink text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-3 sm:gap-5 font-mono text-[11px]">
+        <span id="clinic-live-badge" class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-white/10 text-white">
+          <span id="clinic-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="clinic-status-text">OPEN TODAY • 9:00 AM – 8:30 PM</span>
+        </span>
+        <span class="hidden md:inline text-slate-300">
+          SHOP NO. 2, KRISHNA APARTMENT, BORING RD, ANANDPURI, PATNA
+        </span>
+      </div>
+
+      <div class="flex items-center gap-4 font-mono text-[11px]">
+        <a href="tel:+916202549771" class="hover:text-teal-300 transition-colors flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+          <span>+91 62025 49771</span>
+        </a>
+        <span class="text-slate-600">|</span>
+        <a href="https://wa.me/916202549771?text=Hello%20Gautam%20X-ray%20Clinic%2C%20I%20would%20like%20to%20inquire%20about%20an%20X-ray%20scan%20at%20Boring%20Road%2C%20Patna." target="_blank" rel="noopener" class="text-emerald-300 hover:text-emerald-200 transition-colors">
+          WHATSAPP DESK ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY CLINICAL NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <a href="#" class="flex items-center gap-3">
+        <!-- Custom Radiology Crosshair & Spine Emblem SVG -->
+        <div class="w-10 h-10 rounded border border-ink bg-slateSurface flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6 text-tealMed" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.75">
+            <rect x="3" y="3" width="22" height="22" rx="2" stroke="#0F1E2E" stroke-width="1.5"/>
+            <line x1="14" y1="6" x2="14" y2="22" stroke="#0B6E75" stroke-width="1.75"/>
+            <path d="M10 9.5H18M9.5 14H18.5M10 18.5H18" stroke="#0B6E75" stroke-width="1.75" stroke-linecap="round"/>
+            <circle cx="14" cy="14" r="2" fill="#0F1E2E"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif text-2xl tracking-tight text-ink block leading-none">Gautam X-ray Clinic</span>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-slate-500 block mt-1">Digital Radiography • Boring Rd, Patna</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-700">
+        <a href="#services" class="hover:text-tealMed transition-colors">Scan Catalog</a>
+        <a href="#report-portal" class="hover:text-tealMed transition-colors">Digital Report Portal</a>
+        <a href="#patient-prep" class="hover:text-tealMed transition-colors">Preparation &amp; Safety</a>
+        <a href="#location" class="hover:text-tealMed transition-colors">Location &amp; Hours</a>
+      </nav>
+
+      <!-- Primary Header Actions -->
+      <div class="flex items-center gap-2.5">
+        <a href="#report-portal" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-hairline bg-slateSurface hover:border-ink text-xs font-mono font-medium text-ink transition-colors">
+          <span>VIEW REPORT</span>
+        </a>
+        <a href="#booking-card" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-tealMed hover:bg-tealDark text-white text-xs font-mono font-medium uppercase tracking-wider transition-colors">
+          <span>BOOK SCAN</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION (ASYMMETRICAL SPLIT) -->
+  <section class="border-b border-hairline bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Left Editorial Column (7 Cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 border border-hairline bg-slateSurface px-3 py-1.5 rounded">
+            <span class="w-2 h-2 rounded-full bg-amberUrgent"></span>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-ink">
+              DIGITAL RADIOGRAPHY • WALK-IN ENQUIRIES
+            </span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[56px] text-ink leading-[1.06] tracking-tight">
+            High-Definition Digital X-Ray on Boring Road, Patna.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+            Located at <strong class="font-semibold text-ink">Shop No. 2, Krishna Apartment, Anandpuri</strong>, Gautam X-ray Clinic is presented here as a digital radiography and diagnostic imaging center. The clinic should confirm its services, reporting timelines, and operating details before this preview goes live.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#booking-card" class="px-6 py-3.5 rounded bg-ink hover:bg-tealMed text-white font-mono text-xs uppercase tracking-wider font-medium transition-colors inline-flex items-center gap-2">
+              <span>Book Scan Slot</span>
+              <span>→</span>
+            </a>
+            <button type="button" onclick="openReportPortalWithDemo()" class="px-6 py-3.5 rounded border border-ink bg-white hover:bg-slateSurface text-ink font-mono text-xs uppercase tracking-wider font-medium transition-colors inline-flex items-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4 text-tealMed" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+              <span>Download / View Report</span>
+            </button>
+          </div>
+
+          <!-- Clinical Trust Strip (1px Hairline Divided) -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 border border-hairline rounded bg-slateSurface mt-8 divide-y sm:divide-y-0 sm:divide-x divide-hairline">
+            <div class="p-4">
+              <span class="font-mono text-[11px] text-tealMed uppercase tracking-wider block">01 / RADIATION SAFETY</span>
+              <p class="font-semibold text-sm text-ink mt-1">Low-Dose Digital DR</p>
+              <p class="text-xs text-slate-600 mt-0.5">Imaging protocol and dose depend on the examination and equipment.</p>
+            </div>
+            <div class="p-4">
+              <span class="font-mono text-[11px] text-tealMed uppercase tracking-wider block">02 / TURNAROUND</span>
+              <p class="font-semibold text-sm text-ink mt-1">Report Timelines</p>
+              <p class="text-xs text-slate-600 mt-0.5">Report and film delivery timelines to be confirmed by the clinic.</p>
+            </div>
+            <div class="p-4">
+              <span class="font-mono text-[11px] text-tealMed uppercase tracking-wider block">03 / ACCESSIBILITY</span>
+              <p class="font-semibold text-sm text-ink mt-1">Ground-Level Shop No. 2</p>
+              <p class="text-xs text-slate-600 mt-0.5">Ground-level location details to be verified by the clinic.</p>
+            </div>
+          </div>
+
+          <!-- Architectural Diagnostic Calibration Schematic SVG -->
+          <div class="border border-hairline rounded p-4 bg-white">
+            <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 mb-2">
+              <span>CLINICAL WORKFLOW // BORING ROAD CENTER</span>
+              <span>NO LONG QUEUES • DIRECT TOKEN ENTRY</span>
+            </div>
+            <svg class="w-full h-14" viewBox="0 0 640 56" fill="none" role="img" aria-label="4-step diagnostic workflow">
+              <line x1="20" y1="28" x2="620" y2="28" stroke="#DCE3E8" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <!-- Step 1 -->
+              <rect x="8" y="12" width="136" height="32" rx="4" fill="#F6F8F9" stroke="#0F1E2E" stroke-width="1.2"/>
+              <text x="76" y="32" text-anchor="middle" fill="#0F1E2E" font-family="JetBrains Mono, monospace" font-size="10">1. WALK-IN / SLOT</text>
+              <!-- Step 2 -->
+              <rect x="170" y="12" width="136" height="32" rx="4" fill="#F6F8F9" stroke="#0F1E2E" stroke-width="1.2"/>
+              <text x="238" y="32" text-anchor="middle" fill="#0F1E2E" font-family="JetBrains Mono, monospace" font-size="10">2. DR SCAN (5 MIN)</text>
+              <!-- Step 3 -->
+              <rect x="332" y="12" width="136" height="32" rx="4" fill="#F6F8F9" stroke="#0B6E75" stroke-width="1.2"/>
+              <text x="400" y="32" text-anchor="middle" fill="#0B6E75" font-family="JetBrains Mono, monospace" font-size="10">3. RADIOLOGY REVIEW</text>
+              <!-- Step 4 -->
+              <rect x="494" y="12" width="138" height="32" rx="4" fill="#0F1E2E"/>
+              <text x="563" y="32" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10">4. FILM + WHATSAPP</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right Interactive Quick Slot & Scan Estimator Card (5 Cols) -->
+        <div id="booking-card" class="lg:col-span-5 border border-ink rounded bg-slateSurface p-6 sm:p-7">
+          <div class="flex items-start justify-between gap-2 pb-4 border-b border-hairline">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-tealMed">Interactive Prototype</span>
+              <h2 class="font-serif text-3xl text-ink mt-0.5">Quick Scan Slot &amp; Fee Estimator</h2>
+            </div>
+            <span class="font-mono text-[11px] px-2 py-1 rounded border border-hairline bg-white text-ink">
+              EST. 15 MIN
+            </span>
+          </div>
+
+          <form id="slot-booking-form" class="mt-5 space-y-4">
+            <div class="booking-steps" aria-label="Booking steps">
+              <div class="booking-step active" data-step="1"><b>01 //</b> Scan</div>
+              <div class="booking-step" data-step="2"><b>02 //</b> Time</div>
+              <div class="booking-step" data-step="3"><b>03 //</b> Details</div>
+            </div>
+            <div data-wizard-panel="1">
+            <!-- Scan Selection -->
+            <div>
+              <label for="scan-select" class="block font-mono text-[11px] uppercase tracking-wider text-slate-700 mb-1.5">
+                01 / Select X-Ray / Diagnostic Procedure
+              </label>
+              <select id="scan-select" class="w-full rounded border border-ink bg-white px-3.5 py-2.5 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-tealMed">
+                <option value="Chest X-Ray (PA / Lateral View)" data-price="₹350 – ₹500" data-prep="No fasting required. Remove necklace/metallic chains.">Chest X-Ray (PA / Lateral View)</option>
+                <option value="Spine X-Ray (Cervical / Thoracic / Lumbar)" data-price="₹450 – ₹750" data-prep="No fasting required. Wear loose cotton clothing without metal buttons.">Spine X-Ray (Cervical / Lumbar)</option>
+                <option value="Orthopedic / Joint & Fracture X-Ray" data-price="₹350 – ₹600" data-prep="Immediate walk-in priority for acute injury or cast check.">Orthopedic / Joint &amp; Fracture X-Ray</option>
+                <option value="Dental OPG / PNS / Skull X-Ray" data-price="₹500 – ₹800" data-prep="Remove earrings, hairpins, glasses, and removable dentures.">Dental OPG / PNS / Skull X-Ray</option>
+                <option value="KUB / Abdomen Erect & Supine X-Ray" data-price="₹450 – ₹650" data-prep="Follow referring doctor's bowel prep advice if prescribed.">KUB / Abdomen X-Ray</option>
+                <option value="Portable Home X-Ray Inquiry (Patna)" data-price="₹1,200 – ₹1,800" data-prep="Bedside digital X-ray for senior citizens / immobile patients.">Portable Home X-Ray Inquiry (Patna)</option>
+              </select>
+
+              <!-- Live Fee & Prep Readout -->
+              <div class="mt-2.5 rounded border border-hairline bg-white p-3 flex items-start justify-between gap-3">
+                <div>
+                  <span class="font-mono text-[10px] uppercase text-slate-500 block">Preparation Note</span>
+                  <p id="live-prep-note" class="text-xs text-slate-700 mt-0.5">No fasting required. Remove necklace/metallic chains.</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="font-mono text-[10px] uppercase text-slate-500 block">Indicative Demo Fee</span>
+                  <span id="live-fee-estimate" class="font-mono text-sm font-semibold text-tealMed">₹350 – ₹500</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2 flex justify-end"><button type="button" onclick="goBookingStep(2)" class="bg-ink text-white px-5 py-3 font-mono text-[10px] uppercase tracking-wider">Continue to time ↗</button></div>
+            </div>
+
+            <div data-wizard-panel="2" hidden>
+            <!-- Date & Time Window -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="scan-date" class="block font-mono text-[11px] uppercase tracking-wider text-slate-700 mb-1.5">
+                  02 / Preferred Date
+                </label>
+                <input type="date" id="scan-date" required class="w-full rounded border border-hairline bg-white px-3 py-2 font-mono text-xs text-ink focus:border-ink focus:outline-none" />
+              </div>
+
+              <div>
+                <label for="scan-slot" class="block font-mono text-[11px] uppercase tracking-wider text-slate-700 mb-1.5">
+                  02 / Time Window
+                </label>
+                <select id="scan-slot" class="w-full rounded border border-hairline bg-white px-3 py-2 font-mono text-xs text-ink focus:border-ink focus:outline-none">
+                  <option value="Morning (9:00 AM – 1:00 PM)">Morning (9:00 AM – 1:00 PM)</option>
+                  <option value="Afternoon (1:00 PM – 5:00 PM)">Afternoon (1:00 PM – 5:00 PM)</option>
+                  <option value="Evening (5:00 PM – 8:30 PM)">Evening (5:00 PM – 8:30 PM)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="pt-2 flex items-center justify-between gap-2"><button type="button" onclick="goBookingStep(1)" class="border border-hairline px-4 py-3 font-mono text-[10px] uppercase">← Back</button><button type="button" onclick="goBookingStep(3)" class="bg-ink text-white px-5 py-3 font-mono text-[10px] uppercase tracking-wider">Continue to details ↗</button></div>
+            </div>
+
+            <div data-wizard-panel="3" hidden>
+            <div class="border-t border-hairline pt-4 space-y-3">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-slate-500">03 // Patient Details · Optional Preview Fields</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div><label for="demo-patient-name" class="block font-mono text-[10px] uppercase text-slate-600 mb-1">Patient name</label><input id="demo-patient-name" type="text" autocomplete="off" placeholder="Name (optional)" class="w-full border border-hairline bg-white px-3 py-2.5 text-sm text-ink"></div>
+                <div><label for="demo-patient-phone" class="block font-mono text-[10px] uppercase text-slate-600 mb-1">Contact number</label><input id="demo-patient-phone" type="tel" autocomplete="off" placeholder="Phone (optional)" class="w-full border border-hairline bg-white px-3 py-2.5 text-sm text-ink"></div>
+              </div>
+              <p class="text-[10px] text-slate-500">Preview only: these fields stay in this page and are not saved or included in WhatsApp.</p>
+            </div>
+
+            <!-- Demo-only privacy note -->
+            <div class="rounded border border-amber-200 bg-amber-50 px-3 py-3 text-xs leading-relaxed text-amber-950">
+              <strong>Prototype privacy:</strong> Optional name and phone fields are for visual preview only. They are not stored or sent. Submitting creates a sample inquiry only; the clinic must confirm availability directly.
+            </div>
+
+            <div class="pt-2 flex items-center gap-2"><button type="button" onclick="goBookingStep(2)" class="border border-hairline px-4 py-3 font-mono text-[10px] uppercase">← Back</button><button type="submit" class="flex-1 bg-tealMed hover:bg-tealDark text-white font-mono text-xs uppercase tracking-wider font-semibold py-3.5 px-4 transition-colors cursor-pointer">Generate Preview Token ↗</button></div>
+            </div>
+          </form>
+
+          <!-- Demo inquiry slip (shown after local-only submission) -->
+          <div id="booking-slip" class="hidden mt-5 rounded border border-ink bg-white p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-hairline pb-2.5">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-tealMed block">DEMO REQUEST • NOT A CONFIRMED BOOKING</span>
+                <p id="slip-token" class="font-mono text-base font-bold text-ink">TOKEN #GXC-842</p>
+              </div>
+              <button type="button" onclick="resetBookingForm()" class="font-mono text-[11px] text-slate-500 hover:text-ink underline cursor-pointer">
+                New Slot
+              </button>
+            </div>
+
+            <div class="text-xs text-slate-700 space-y-1 font-mono">
+              <p><span class="text-slate-400">SCAN:</span> <span id="slip-scan" class="text-ink"></span></p>
+              <p><span class="text-slate-400">WINDOW:</span> <span id="slip-datetime" class="text-ink"></span></p>
+              <p><span class="text-slate-400">EST. FEE:</span> <span id="slip-fee" class="text-tealMed font-semibold"></span></p>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row gap-2">
+              <a id="slip-whatsapp-link" href="#" target="_blank" rel="noopener" class="flex-1 rounded bg-emerald-700 hover:bg-emerald-800 text-white font-mono text-[11px] uppercase tracking-wider py-2.5 px-3 text-center font-medium transition-colors">
+                Send Token on WhatsApp ↗
+              </a>
+              <button type="button" onclick="copyTokenDetails(this)" class="rounded border border-ink bg-slateSurface hover:bg-white text-ink font-mono text-[11px] uppercase tracking-wider py-2.5 px-3 font-medium transition-colors cursor-pointer">
+                Copy Slip
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DIAGNOSTIC SERVICES CATALOG (FILTERABLE 1PX HAIRLINE GRID) -->
+  <section id="services" class="py-14 lg:py-20 bg-slateSurface border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-hairline">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-tealMed">Radiology &amp; Imaging Directory</span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1">Diagnostic X-Ray Procedures</h2>
+          <p class="text-sm text-slate-600 mt-2 max-w-2xl">
+            Explore the procedure categories in this concept. The clinic must verify its actual equipment, services, and preparation guidance before publication.
+          </p>
+          <p class="mt-2 max-w-2xl text-xs text-amber-800">Indicative fees are placeholders for this client preview and must be confirmed by the clinic.</p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="catalog-filters" class="flex flex-wrap gap-2" role="tablist">
+          <button type="button" data-filter="all" class="filter-btn active px-3.5 py-2 rounded font-mono text-xs border border-ink bg-ink text-white cursor-pointer">
+            ALL SCANS (8)
+          </button>
+          <button type="button" data-filter="chest" class="filter-btn px-3.5 py-2 rounded font-mono text-xs border border-hairline bg-white text-ink hover:border-ink cursor-pointer">
+            CHEST &amp; RESPIRATORY
+          </button>
+          <button type="button" data-filter="ortho" class="filter-btn px-3.5 py-2 rounded font-mono text-xs border border-hairline bg-white text-ink hover:border-ink cursor-pointer">
+            ORTHO &amp; SPINE
+          </button>
+          <button type="button" data-filter="special" class="filter-btn px-3.5 py-2 rounded font-mono text-xs border border-hairline bg-white text-ink hover:border-ink cursor-pointer">
+            DENTAL / KUB / PORTABLE
+          </button>
+        </div>
+      </div>
+
+      <!-- Hairline Grid -->
+      <div id="services-grid" class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 hairline-grid bg-white">
+        <!-- Cards populated cleanly via JS for unified single-source catalog + booking sync -->
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE DIGITAL REPORT PORTAL DEMO -->
+  <section id="report-portal" class="py-14 lg:py-20 bg-white border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+        <!-- Left Portal Lookup Form (5 Cols) -->
+        <div class="lg:col-span-5 space-y-5">
+          <span class="font-mono text-xs uppercase tracking-widest text-amberUrgent">Patient Self-Service Demo</span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink leading-tight">
+            Digital Report Portal
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            This preview demonstrates how a future patient portal could work. The sample records below are fictional interface examples only; no real patient records are connected.
+          </p>
+          <div class="rounded border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-950">
+            <strong>Demo data only:</strong> Do not use these sample IDs for clinical decisions. A production portal needs secure authentication, verified records, and clinic-approved access controls.
+          </div>
+
+          <div class="border border-hairline rounded bg-slateSurface p-5 space-y-4">
+            <div>
+              <label for="report-id-input" class="block font-mono text-[11px] uppercase tracking-wider text-slate-700 mb-1.5">
+                Patient Receipt / Study ID
+              </label>
+              <div class="flex gap-2">
+                <input type="text" id="report-id-input" placeholder="e.g. GXC-2026-104" class="flex-1 rounded border border-ink bg-white px-3.5 py-2.5 font-mono text-xs uppercase text-ink focus:outline-none focus:ring-2 focus:ring-tealMed" />
+                <button type="button" onclick="lookupPatientReport()" class="px-4 py-2.5 rounded bg-ink hover:bg-tealMed text-white font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer">
+                  Fetch
+                </button>
+              </div>
+              <p id="report-lookup-error" class="hidden font-mono text-[11px] text-red-700 mt-2"></p>
+            </div>
+
+            <div class="pt-3 border-t border-hairline flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-[11px] text-slate-500">TRY SAMPLE RECORD:</span>
+              <div class="flex gap-2">
+                <button type="button" onclick="loadSampleReport('GXC-2026-104')" class="px-2.5 py-1 rounded border border-hairline bg-white hover:border-ink font-mono text-[11px] text-tealMed cursor-pointer">
+                  GXC-2026-104
+                </button>
+                <button type="button" onclick="loadSampleReport('GXC-2026-119')" class="px-2.5 py-1 rounded border border-hairline bg-white hover:border-ink font-mono text-[11px] text-tealMed cursor-pointer">
+                  GXC-2026-119
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Report Sheet Preview (7 Cols) -->
+        <div class="lg:col-span-7">
+          <div id="printable-report-sheet" class="border border-ink rounded bg-white p-6 sm:p-8">
+            <!-- Report Letterhead -->
+            <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-ink">
+              <div>
+                <p class="font-serif text-2xl text-ink">GAUTAM X-RAY CLINIC</p>
+                <p class="font-mono text-[11px] text-slate-600 mt-0.5">
+                  Shop No. 2, Krishna Apartment, Boring Rd, Anandpuri, Patna - 800013
+                </p>
+                <p class="font-mono text-[11px] text-slate-600">
+                  Helpline: +91 62025 49771 • Digital Radiography Unit
+                </p>
+                <p class="mt-2 font-mono text-[10px] font-semibold tracking-widest text-amber-800">ILLUSTRATIVE DEMO — NOT A MEDICAL RECORD</p>
+              </div>
+              <div class="text-right font-mono text-[11px]">
+                <span class="inline-block px-2 py-0.5 rounded bg-amber-50 border border-amber-600 text-amber-900 font-semibold">
+                  SAMPLE REPORT • NOT VALID
+                </span>
+                <p id="rep-study-id" class="mt-1.5 text-ink font-semibold">STUDY ID: GXC-2026-104</p>
+                <p id="rep-date" class="text-slate-500">DATE: 07 DEC 2026</p>
+              </div>
+            </div>
+
+            <!-- Patient Demographic Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-4 border-b border-hairline font-mono text-xs">
+              <div>
+                <span class="text-[10px] text-slate-400 block">PATIENT NAME</span>
+                <span id="rep-name" class="font-semibold text-ink">SAMPLE PATIENT A</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-400 block">AGE / SEX</span>
+                <span id="rep-age-sex" class="font-semibold text-ink">SAMPLE DATA</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-400 block">REFERRED BY</span>
+                <span id="rep-ref" class="font-semibold text-ink">SAMPLE REFERRER</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-400 block">MODALITY</span>
+                <span id="rep-modality" class="font-semibold text-tealMed">DR CHEST PA</span>
+              </div>
+            </div>
+
+            <!-- Clinical Findings -->
+            <div class="py-5 space-y-4">
+              <div>
+                <h3 id="rep-exam-title" class="font-mono text-xs uppercase tracking-wider font-semibold text-ink">
+                  EXAMINATION: DIGITAL X-RAY CHEST (PA VIEW)
+                </h3>
+                <ul id="rep-findings" class="mt-2.5 space-y-1.5 text-sm text-slate-700 list-disc pl-5">
+                  <li>Both lung fields are clear and well-expanded; no focal consolidation, mass lesion, or pleural effusion seen.</li>
+                  <li>Cardiothoracic ratio is within normal physiological limits; aortic knuckle appears unremarkable.</li>
+                  <li>Both costophrenic angles and domes of the diaphragm are sharp and normal.</li>
+                  <li>Visualized bony thorax and soft tissue shadows show no acute abnormality.</li>
+                </ul>
+              </div>
+
+              <div class="rounded border border-hairline bg-slateSurface p-3.5">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500 block">RADIOLOGICAL IMPRESSION</span>
+                <p id="rep-impression" class="text-sm font-semibold text-ink mt-1">
+                  Normal Digital Chest Radiograph (PA View). Clinical correlation advised.
+                </p>
+              </div>
+            </div>
+
+            <!-- Report Footer Actions -->
+            <div class="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
+              <div class="font-mono text-[10px] text-slate-500">
+                ELECTRONICALLY SIGNED • HIGH-RES DICOM ARCHIVE AVAILABLE AT DESK
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded border border-ink bg-white hover:bg-slateSurface font-mono text-[11px] uppercase tracking-wider text-ink transition-colors cursor-pointer">
+                  Print / Save PDF
+                </button>
+                <a id="rep-whatsapp-share" href="https://wa.me/916202549771?text=Hello%20Gautam%20X-ray%20Clinic%2C%20please%20resend%20the%20high-res%20film%20PDF%20for%20Study%20ID%20GXC-2026-104." target="_blank" rel="noopener" class="px-3.5 py-2 rounded bg-tealMed hover:bg-tealDark text-white font-mono text-[11px] uppercase tracking-wider transition-colors">
+                  Request Film on WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PATIENT PREPARATION & CLINICAL STANDARDS -->
+  <section id="patient-prep" class="py-14 lg:py-20 bg-slateSurface border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <span class="font-mono text-xs uppercase tracking-widest text-tealMed">Clinical Standards &amp; Patient Care</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1">Before Your X-Ray Visit</h2>
+        <p class="text-sm text-slate-600 mt-2">
+          Simple guidelines to ensure sharp diagnostic image quality and quick 15-minute checkout at our Boring Road facility.
+        </p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 hairline-grid bg-white">
+        <div class="hairline-cell p-6">
+          <span class="font-mono text-xs text-tealMed font-semibold">01 // PRESCRIPTION</span>
+          <h3 class="font-serif text-2xl text-ink mt-2">Doctor Referral Note</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+            Bring your physician's prescription or WhatsApp photo specifying the exact anatomical view (e.g., AP/Lateral, Erect/Supine) for accurate positioning.
+          </p>
+        </div>
+
+        <div class="hairline-cell p-6">
+          <span class="font-mono text-xs text-tealMed font-semibold">02 // ATTIRE &amp; METAL</span>
+          <h3 class="font-serif text-2xl text-ink mt-2">Remove Metallic Items</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+            Avoid heavy embroidery, metal zippers, belts, coins, or jewelry over the scan area. Clean examination gowns are provided at the clinic.
+          </p>
+        </div>
+
+        <div class="hairline-cell p-6">
+          <span class="font-mono text-xs text-amberUrgent font-semibold">03 // PREGNANCY NOTICE</span>
+          <h3 class="font-serif text-2xl text-ink mt-2">Mandatory Safety Check</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+            Female patients who are pregnant or suspect pregnancy must inform the technician prior to exposure so protective lead shielding or alternatives can be arranged.
+          </p>
+        </div>
+
+        <div class="hairline-cell p-6">
+          <span class="font-mono text-xs text-tealMed font-semibold">04 // CARE COMFORT</span>
+          <h3 class="font-serif text-2xl text-ink mt-2">Female Attendant &amp; Access</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+            Female staff assistance available on request. Ground-level Shop No. 2 at Krishna Apartment ensures smooth entry for elderly and orthopedic patients.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION, TIMINGS & FOOTER -->
+  <footer id="location" class="bg-ink text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+
+        <!-- Clinic Identity & Address (5 Cols) -->
+        <div class="lg:col-span-5 space-y-4">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-teal-300">Visit Our Diagnostic Center</span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-white">Gautam X-ray Clinic</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Shop No. 2, Krishna Apartment, Boring Rd, Anandpuri,<br />
+            Patna, Bihar 800013, India
+          </p>
+          <p class="font-mono text-xs text-slate-400">
+            LANDMARK: Main Boring Road / Anandpuri Corridor, Easy Auto &amp; E-Rickshaw Connectivity
+          </p>
+
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a href="tel:+916202549771" class="px-4 py-2.5 rounded bg-tealMed hover:bg-tealDark text-white font-mono text-xs uppercase tracking-wider transition-colors">
+              Call +91 62025 49771
+            </a>
+            <a href="https://www.google.com/maps/place/Gautam+X-ray+Clinic/@25.617256,85.1132191,17z" target="_blank" rel="noopener" class="px-4 py-2.5 rounded border border-white/30 hover:border-white text-white font-mono text-xs uppercase tracking-wider transition-colors">
+              Open Google Maps ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Operating Hours Ledger (4 Cols) -->
+        <div class="lg:col-span-4 space-y-3">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-teal-300">Clinic Operating Hours</span>
+          <div class="border border-white/15 rounded divide-y divide-white/15 font-mono text-xs">
+            <div class="px-4 py-2.5 flex justify-between">
+              <span class="text-slate-300">Monday – Saturday</span>
+              <span class="text-white font-semibold">9:00 AM – 8:30 PM</span>
+            </div>
+            <div class="px-4 py-2.5 flex justify-between bg-white/5">
+              <span class="text-slate-300">Sunday</span>
+              <span class="text-amber-300 font-semibold">9:00 AM – 6:30 PM</span>
+            </div>
+            <div class="px-4 py-2.5 flex justify-between">
+              <span class="text-slate-300">Report Dispatch</span>
+              <span class="text-emerald-300">20–30 Mins (Same Day)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Links (3 Cols) -->
+        <div class="lg:col-span-3 space-y-3">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-teal-300">Quick Navigation</span>
+          <ul class="space-y-2 text-sm text-slate-300">
+            <li><a href="#booking-card" class="hover:text-white transition-colors">Book Priority Scan Slot</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors">Digital X-Ray Price &amp; Prep</a></li>
+            <li><a href="#report-portal" class="hover:text-white transition-colors">Patient Report Portal</a></li>
+            <li><a href="#patient-prep" class="hover:text-white transition-colors">Radiation Safety Guidelines</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mb-5 rounded border border-white/20 bg-white/5 px-4 py-3 text-xs leading-relaxed text-slate-300">
+        <strong class="text-white">Client preview:</strong> Clinic details, pricing, opening hours, service availability, and all clinical copy require approval before public launch.
+      </div>
+      <div class="pt-6 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] text-slate-400">
+        <p>© 2026 Gautam X-ray Clinic, Boring Road, Patna. All rights reserved.</p>
+        <p>DIGITAL RADIOGRAPHY • WALK-IN &amp; REFERRED DIAGNOSTICS</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- VANILLA JS INTERACTIVITY -->
+  <script>
+    // 1. Procedure Directory Data
+    const DIAGNOSTIC_SERVICES = [
+      {
+        code: "DR-01",
+        category: "chest",
+        name: "Chest X-Ray (PA / Lateral View)",
+        turnaround: "20 Mins",
+        fee: "₹350 – ₹500",
+        prep: "No fasting required. Remove necklace or metallic chains before scan.",
+        desc: "High-clarity lung, cardiac silhouette, rib cage, and respiratory infection evaluation."
+      },
+      {
+        code: "DR-02",
+        category: "ortho",
+        name: "Spine X-Ray (Cervical / Lumbar)",
+        turnaround: "25 Mins",
+        fee: "₹450 – ₹750",
+        prep: "No fasting required. Wear loose cotton clothing without metal hooks.",
+        desc: "AP & Lateral alignment imaging for neck pain, spondylosis, slip disc, and lower back trauma."
+      },
+      {
+        code: "DR-03",
+        category: "ortho",
+        name: "Orthopedic / Joint & Fracture X-Ray",
+        turnaround: "20 Mins",
+        fee: "₹350 – ₹600",
+        prep: "Immediate priority for acute fractures, knee/shoulder pain, or plaster follow-up.",
+        desc: "Sharp cortical bone detail for knee, shoulder, wrist, ankle, hip, and post-cast union checks."
+      },
+      {
+        code: "DR-04",
+        category: "special",
+        name: "Dental OPG / PNS / Skull X-Ray",
+        turnaround: "25 Mins",
+        fee: "₹500 – ₹800",
+        prep: "Remove earrings, hairpins, spectacles, and removable dental plates.",
+        desc: "Panoramic full-jaw dental arch imaging and paranasal sinus (PNS) Water's view."
+      },
+      {
+        code: "DR-05",
+        category: "special",
+        name: "KUB / Abdomen Erect & Supine X-Ray",
+        turnaround: "30 Mins",
+        fee: "₹450 – ₹650",
+        prep: "Follow referring physician's bowel preparation advice if specified.",
+        desc: "Kidney, ureter, urinary bladder calculus screening and acute abdominal gas/fluid evaluation."
+      },
+      {
+        code: "DR-06",
+        category: "ortho",
+        name: "Pelvis with Both Hips (PBH View)",
+        turnaround: "25 Mins",
+        fee: "₹500 – ₹700",
+        prep: "Empty pockets and remove belts or metallic waist fasteners.",
+        desc: "Bilateral hip joint space, neck of femur fracture, and pelvic girdle assessment."
+      },
+      {
+        code: "DR-07",
+        category: "chest",
+        name: "Pre-Employment / Visa Chest Screening",
+        turnaround: "20 Mins",
+        fee: "₹400 – ₹550",
+        prep: "Carry valid government ID and company/medical fitness proforma.",
+        desc: "Standardized digital chest radiography with stamped radiologist fitness certificate."
+      },
+      {
+        code: "DR-08",
+        category: "special",
+        name: "Portable Home X-Ray Inquiry (Patna)",
+        turnaround: "Same Day",
+        fee: "₹1,200 – ₹1,800",
+        prep: "Available across Boring Rd, Anandpuri, Bailey Rd & nearby Patna localities.",
+        desc: "Bedside portable X-ray service for bedridden, post-operative, or senior patients."
+      }
+    ];
+
+    // Sample Digital Reports Database
+    const SAMPLE_REPORTS = {
+      "GXC-2026-104": {
+        studyId: "GXC-2026-104",
+        date: "07 DEC 2026",
+        name: "SAMPLE PATIENT A",
+        ageSex: "SAMPLE DATA",
+        ref: "SAMPLE REFERRER",
+        modality: "DR CHEST PA",
+        examTitle: "EXAMINATION: DIGITAL X-RAY CHEST (PA VIEW)",
+        findings: [
+          "Both lung fields are clear and well-expanded; no focal consolidation, mass lesion, or pleural effusion seen.",
+          "Cardiothoracic ratio is within normal physiological limits; aortic knuckle appears unremarkable.",
+          "Both costophrenic angles and domes of the diaphragm are sharp and normal.",
+          "Visualized bony thorax and soft tissue shadows show no acute abnormality."
+        ],
+        impression: "Normal Digital Chest Radiograph (PA View). Clinical correlation advised."
+      },
+      "GXC-2026-119": {
+        studyId: "GXC-2026-119",
+        date: "06 DEC 2026",
+        name: "SAMPLE PATIENT B",
+        ageSex: "SAMPLE DATA",
+        ref: "SAMPLE REFERRER",
+        modality: "DR LUMBAR SPINE",
+        examTitle: "EXAMINATION: DIGITAL X-RAY LUMBOSACRAL SPINE (AP & LATERAL)",
+        findings: [
+          "Normal lumbar lordosis is mildly straightened, suggestive of paraspinal muscle spasm.",
+          "Vertebral body heights are preserved; mild anterior marginal osteophytes noted at L4–L5 level.",
+          "L4–L5 and L5–S1 intervertebral disc spaces show mild narrowing.",
+          "Pedicles, posterior elements, and bilateral sacroiliac joints appear intact."
+        ],
+        impression: "Early lumbar spondylotic changes at L4–L5 & L5–S1 with mild disc space narrowing."
+      }
+    };
+
+    // Initialize default date to today & live clinic open/closed status
+    document.addEventListener("DOMContentLoaded", () => {
+      const dateInput = document.getElementById("scan-date");
+      if (dateInput) {
+        const now = new Date();
+        const offset = now.getTimezoneOffset();
+        const today = new Date(now.getTime() - offset * 60000).toISOString().split("T")[0];
+        dateInput.value = today;
+        dateInput.min = today;
+      }
+
+      updateLiveClinicStatus();
+      renderServicesCatalog("all");
+      syncEstimatorWithSelect();
+    });
+
+    function updateLiveClinicStatus() {
+      const now = new Date();
+      const day = now.getDay(); // 0 = Sun, 1-6 = Mon-Sat
+      const minutesNow = now.getHours() * 60 + now.getMinutes();
+
+      const openMinutes = 9 * 60; // 9:00 AM
+      const closeMinutes = day === 0 ? (18 * 60 + 30) : (20 * 60 + 30); // Sun 6:30 PM, Mon-Sat 8:30 PM
+      const isOpen = minutesNow >= openMinutes && minutesNow <= closeMinutes;
+
+      const dot = document.getElementById("clinic-status-dot");
+      const text = document.getElementById("clinic-status-text");
+      if (!dot || !text) return;
+
+      if (isOpen) {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+        text.textContent = day === 0
+          ? "OPEN NOW • SUNDAY 9:00 AM – 6:30 PM"
+          : "OPEN NOW • MON–SAT 9:00 AM – 8:30 PM";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-amber-400";
+        text.textContent = day === 0
+          ? "CLOSED NOW • OPENS MON 9:00 AM"
+          : "CLOSED NOW • OPENS TOMORROW 9:00 AM";
+      }
+    }
+
+    // Render Filterable Services Grid
+    function renderServicesCatalog(filter) {
+      const grid = document.getElementById("services-grid");
+      if (!grid) return;
+      const filtered = filter === "all" ? DIAGNOSTIC_SERVICES : DIAGNOSTIC_SERVICES.filter(s => s.category === filter);
+      grid.innerHTML = filtered.map((service, index) => `
+        <article class="procedure-row" data-procedure="${service.code}">
+          <button class="procedure-toggle" type="button" aria-expanded="false" onclick="toggleProcedure(this)">
+            <span class="procedure-code">${service.code}</span>
+            <span class="procedure-name">${service.name}</span>
+            <span class="procedure-meta">${service.fee} · ${service.turnaround}</span>
+            <span class="procedure-chevron" aria-hidden="true">＋</span>
+          </button>
+          <div class="procedure-details">
+            <p>${service.desc}</p>
+            <p class="mt-2"><strong class="text-slate-900">PREPARATION //</strong> ${service.prep}</p>
+            <div class="mt-4 flex items-center justify-between gap-3 flex-wrap">
+              <span class="procedure-meta">Indicative demo fee: ${service.fee}</span>
+              <button type="button" onclick="selectScanForBooking('${service.name.replace(/'/g, "\'")}')" class="border border-slate-900 px-4 py-2 font-mono text-[10px] uppercase tracking-wider hover:bg-slate-900 hover:text-white">Select procedure ↗</button>
+            </div>
+          </div>
+        </article>`).join("");
+    }
+
+    function toggleProcedure(button) {
+      const row = button.closest('.procedure-row');
+      const open = row.classList.toggle('is-open');
+      button.setAttribute('aria-expanded', String(open));
+    }
+
+    // Start on scan selection.
+    goBookingStep(1);
+
+    // Catalog Filter Buttons
+    document.getElementById("catalog-filters")?.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+
+      document.querySelectorAll(".filter-btn").forEach(b => {
+        b.classList.remove("bg-ink", "text-white", "border-ink");
+        b.classList.add("bg-white", "text-ink", "border-hairline");
+      });
+      btn.classList.remove("bg-white", "border-hairline");
+      btn.classList.add("bg-ink", "text-white", "border-ink");
+
+      renderServicesCatalog(btn.dataset.filter);
+    });
+
+    // Sync Estimator Fee & Prep Note on Select Change
+    const scanSelect = document.getElementById("scan-select");
+    function syncEstimatorWithSelect() {
+      if (!scanSelect) return;
+      const selectedOption = scanSelect.options[scanSelect.selectedIndex];
+      document.getElementById("live-fee-estimate").textContent = selectedOption.dataset.price || "₹350 – ₹600";
+      document.getElementById("live-prep-note").textContent = selectedOption.dataset.prep || "No fasting required.";
+    }
+    scanSelect?.addEventListener("change", syncEstimatorWithSelect);
+
+    // Select Scan from Catalog Card & Smooth Scroll to Booking Card
+    function selectScanForBooking(scanName) {
+      if (!scanSelect) return;
+      for (let i = 0; i < scanSelect.options.length; i++) {
+        if (scanSelect.options[i].value.toLowerCase().includes(scanName.slice(0, 12).toLowerCase())) {
+          scanSelect.selectedIndex = i;
+          break;
+        }
+      }
+      syncEstimatorWithSelect();
+      document.getElementById("booking-card")?.scrollIntoView({ behavior: "smooth" });
+      document.getElementById("scan-date")?.focus();
+    }
+
+    // Three-step estimator navigation. This is a local preview only.
+    function goBookingStep(step) {
+      if (step === 2) syncEstimatorWithSelect();
+      if (step === 3) {
+        const date = document.getElementById("scan-date");
+        if (!date.value) { date.reportValidity(); return; }
+      }
+      document.querySelectorAll("[data-wizard-panel]").forEach(panel => { panel.hidden = panel.dataset.wizardPanel !== String(step); });
+      document.querySelectorAll(".booking-step").forEach((item, index) => {
+        item.classList.toggle("active", index + 1 === step);
+        item.classList.toggle("done", index + 1 < step);
+      });
+    }
+
+    // Handle Priority Slot Booking Submission
+    let latestSlipText = "";
+    document.getElementById("slot-booking-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const selectedOption = scanSelect.options[scanSelect.selectedIndex];
+      const scan = selectedOption.value;
+      const fee = selectedOption.dataset.price;
+      const dateVal = document.getElementById("scan-date").value;
+      const slot = document.getElementById("scan-slot").value;
+      const tokenNum = "GXC-842";
+
+      document.getElementById("slip-token").textContent = `TOKEN #${tokenNum}`;
+      document.getElementById("slip-scan").textContent = scan;
+      document.getElementById("slip-datetime").textContent = `${dateVal} • ${slot}`;
+      document.getElementById("slip-fee").textContent = fee;
+
+      latestSlipText = `Hello Gautam X-ray Clinic, I would like to enquire about ${scan} on ${dateVal} during ${slot}. Please confirm availability, preparation instructions, and the current fee. This is an inquiry only, not a confirmed appointment.`;
+
+      const waUrl = `https://wa.me/916202549771?text=${encodeURIComponent(latestSlipText)}`;
+      document.getElementById("slip-whatsapp-link").href = waUrl;
+
+      document.getElementById("booking-slip").classList.remove("hidden");
+      document.querySelectorAll(".booking-step").forEach(step => { step.classList.remove("active"); step.classList.add("done"); });
+    });
+
+    function resetBookingForm() {
+      document.getElementById("booking-slip").classList.add("hidden");
+      document.querySelectorAll(".booking-step").forEach((step, i) => { step.classList.toggle("active", i === 0); step.classList.remove("done"); });
+    }
+
+    function copyTokenDetails(btn) {
+      if (!latestSlipText) return;
+      const tempArea = document.createElement("textarea");
+      tempArea.value = latestSlipText;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempArea);
+
+      const originalText = btn.textContent;
+      btn.textContent = "COPIED ✓";
+      setTimeout(() => { btn.textContent = originalText; }, 2000);
+    }
+
+    // Digital Report Portal Lookup & Demo Switcher
+    function loadSampleReport(id) {
+      const input = document.getElementById("report-id-input");
+      if (input) input.value = id;
+      lookupPatientReport();
+    }
+
+    function lookupPatientReport() {
+      const input = document.getElementById("report-id-input");
+      const errEl = document.getElementById("report-lookup-error");
+      const query = (input?.value || "").trim().toUpperCase();
+
+      if (!query || !SAMPLE_REPORTS[query]) {
+        errEl.textContent = "Sample ID not found. Try GXC-2026-104 or GXC-2026-119.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      errEl.classList.add("hidden");
+      const rep = SAMPLE_REPORTS[query];
+
+      document.getElementById("rep-study-id").textContent = `STUDY ID: ${rep.studyId}`;
+      document.getElementById("rep-date").textContent = `DATE: ${rep.date}`;
+      document.getElementById("rep-name").textContent = rep.name;
+      document.getElementById("rep-age-sex").textContent = rep.ageSex;
+      document.getElementById("rep-ref").textContent = rep.ref;
+      document.getElementById("rep-modality").textContent = rep.modality;
+      document.getElementById("rep-exam-title").textContent = rep.examTitle;
+      document.getElementById("rep-impression").textContent = rep.impression;
+
+      const findingsList = document.getElementById("rep-findings");
+      findingsList.innerHTML = rep.findings.map(item => `<li>${item}</li>`).join("");
+
+      const waShare = document.getElementById("rep-whatsapp-share");
+      waShare.href = `https://wa.me/916202549771?text=${encodeURIComponent(
+        `Hello Gautam X-ray Clinic, please resend the high-res film PDF for Study ID ${rep.studyId} (${rep.name}).`
+      )}`;
+    }
+
+    function openReportPortalWithDemo() {
+      loadSampleReport("GXC-2026-104");
+      document.getElementById("report-portal")?.scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
